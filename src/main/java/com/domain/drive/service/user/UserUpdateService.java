@@ -2,7 +2,6 @@ package com.domain.drive.service.user;
 
 import org.springframework.stereotype.Service;
 
-import com.domain.drive.entity.user.UserAddressEntity;
 import com.domain.drive.entity.user.UserEntity;
 import com.domain.drive.repository.user.UserRepository;
 
@@ -22,15 +21,9 @@ public class UserUpdateService {
         hasUser.setAge(userEntity.getAge());
         hasUser.setPassword(userEntity.getPassword());
 
-        // TODO: Sửa đoạn này
-        // hasUser.setUser_addresses(userEntity.getUser_addresses());
-
-        UserAddressEntity oldAddress = hasUser.getUser_addresses();
-        UserAddressEntity newAddress = userEntity.getUser_addresses();
-
-        oldAddress.setStreet(newAddress.getStreet());
-        oldAddress.setCity(newAddress.getCity());
-        oldAddress.setZipCode(newAddress.getZipCode());
+        hasUser.getUser_addresses().setStreet(userEntity.getUser_addresses().getStreet());
+        hasUser.getUser_addresses().setCity(userEntity.getUser_addresses().getCity());
+        hasUser.getUser_addresses().setZipCode(userEntity.getUser_addresses().getZipCode());
 
         return userRepository.save(hasUser);
     }
